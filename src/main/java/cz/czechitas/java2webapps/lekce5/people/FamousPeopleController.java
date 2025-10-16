@@ -1,9 +1,11 @@
 package cz.czechitas.java2webapps.lekce5.people;
 
 import cz.czechitas.java2webapps.lekce5.entity.Gender;
+import cz.czechitas.java2webapps.lekce5.entity.Person;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.ModelAndView;
 
 /**
@@ -25,12 +27,31 @@ public class FamousPeopleController {
         return result;
     }
 
+    @PostMapping("/")
+    public String append(Person person) {
+        service.append(person);
+        return "redirect:/";
+    }
+
     @GetMapping("/{id}")
     public ModelAndView detail(@PathVariable int id) {
         ModelAndView result = new ModelAndView("detail");
+        result.addObject("id", id);
         result.addObject("person", service.getById(id));
         result.addObject("gender", Gender.values());
         return result;
+    }
+
+    @PostMapping("/{id}")
+    public String edit(Person person, @PathVariable int id) {
+        service.edit(id, person);
+        return "redirect:/";
+    }
+
+    @PostMapping("/delete")
+    public String delete(int id) {
+        service.deleteById(id);
+        return "redirect:/";
     }
 
 }
